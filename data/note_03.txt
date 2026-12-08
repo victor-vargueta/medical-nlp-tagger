@@ -1,0 +1,8 @@
+S: Case 03 reports longstanding multiple sclerosis (MS).
+S: Reports mild leg stiffness; denies new vision changes.
+O: PE: steady gait, no tremor.
+O: HR 72/min; no acute distress noted.
+A: MS, stable today.
+A: No new neurologic symptoms reported.
+P: Continue the care plan on file.
+P: Review mobility symptoms at follow-up.
