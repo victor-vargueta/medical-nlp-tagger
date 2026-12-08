@@ -1,0 +1,8 @@
+S: Case 01 reports an intermittent headache.
+S: Denies chest pain; no fever.
+O: BP 146/90 mmHg; HR 84/min.
+O: No acute distress noted.
+A: Hypertension (HTN), above target today.
+A: No other acute symptoms reported.
+P: Medication list includes lisinopril 10 mg daily.
+P: Record home BP readings for follow-up.

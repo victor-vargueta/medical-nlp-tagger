@@ -1,0 +1,8 @@
+S: Case 02 reports increased thirst.
+S: No SOB; denies nausea.
+O: BP 128/78 mmHg; HR 76/min.
+O: Glucose reading is 184 mg/dL.
+A: Type 2 diabetes (DM2), with elevated glucose.
+A: No signs of acute illness noted.
+P: Medication list includes metformin 500 mg twice daily.
+P: Recheck glucose at follow-up.
