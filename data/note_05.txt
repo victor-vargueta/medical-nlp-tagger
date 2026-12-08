@@ -1,0 +1,8 @@
+S: Case 05 reports fatigue.
+S: Denies headache; no fever.
+O: MS: alert and oriented.
+O: BP 122/80 mmHg; HR 70/min.
+A: Fatigue without other acute symptoms.
+A: Negative for focal weakness.
+P: Record symptoms in the follow-up note.
+P: Reassess fatigue at follow-up.
