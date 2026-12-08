@@ -1,0 +1,8 @@
+S: Case 04 reports sudden SOB and sharp pain with breathing.
+S: No fever; denies recent injury.
+O: HR 112/min; BP 118/74 mmHg.
+O: Oxygen level is 93%.
+A: Pulmonary embolism (PE) is the working diagnosis.
+A: Tachycardia with mild hypoxia.
+P: Document evaluation for PE.
+P: Arrange clinician review and follow-up documentation.
