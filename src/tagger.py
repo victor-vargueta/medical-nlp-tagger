@@ -1,3 +1,5 @@
+import re
+
 TERMS = {"lisinopril": "MEDICATION", 
          "metformin": "MEDICATION", 
          "hypertension": "CONDITION", 
@@ -24,3 +26,15 @@ TERMS = {"lisinopril": "MEDICATION",
          "dm2": "ABBREVIATION",
          "sob": "ABBREVIATION",
          }
+
+def find_entities(text):
+    entities = []
+    text = text.lower()
+    for term, label in TERMS.items():
+        pattern = r"\b" + re.escape(term) + r"\b"
+        for m in re.finditer(pattern, text):
+            entities.append((m.start(), m.end(), term, label))
+    return sorted(entities)
+
+
+print(find_entities("Denies chest pain; no fever. BP 146/90."))
