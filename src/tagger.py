@@ -12,6 +12,8 @@ AMBIGUOUS = {
     },
 }
 
+NEGATION_CUES = {"no", "not", "never", "denies", "denied", "without", "negative"}
+
 TERMS = {"lisinopril": "MEDICATION", 
          "metformin": "MEDICATION", 
          "hypertension": "CONDITION", 
