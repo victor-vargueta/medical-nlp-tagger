@@ -39,7 +39,7 @@ def find_entities(text):
 
 for file in sorted(Path("data").glob("note_*.txt")):
     text = file.read_text()
-    print(file.name, len(text))
+    print(file.name)
     entities = find_entities(text)
     for start, end, term, label in entities:
         print(" ", start, end, term, label)
