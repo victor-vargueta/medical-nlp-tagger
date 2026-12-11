@@ -1,6 +1,17 @@
 import re
 from pathlib import Path
 
+AMBIGUOUS = {
+    "ms": {
+        "multiple sclerosis": {"multiple", "sclerosis", "longstanding", "stable"},
+        "mental status": {"alert", "oriented"},
+    },
+    "pe": {
+        "physical exam": {"gait", "steady", "tremor"},
+        "pulmonary embolism": {"pulmonary", "embolism", "diagnosis", "evaluation"},
+    },
+}
+
 TERMS = {"lisinopril": "MEDICATION", 
          "metformin": "MEDICATION", 
          "hypertension": "CONDITION", 
