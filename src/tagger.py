@@ -14,6 +14,8 @@ AMBIGUOUS = {
 
 NEGATION_CUES = {"no", "not", "never", "denies", "denied", "without", "negative"}
 
+SCOPE_BREAKERS = {"but", "however", "except", "although"}
+
 TERMS = {"lisinopril": "MEDICATION", 
          "metformin": "MEDICATION", 
          "hypertension": "CONDITION", 
@@ -56,6 +58,19 @@ def disambiguate(abbrev, text, start, end):
             best_meaning = meaning
             best_score = score
     return best_meaning
+
+def is_negated(text, start):
+    line_start = text.rfind("\n", 0, start) + 1   
+    before = text[line_start:start]               
+    tokens = re.findall(r"[a-z]+|[.;]", before)   
+
+    negated = False
+    for token in tokens:                          
+        if token in NEGATION_CUES:
+            negated = True                       
+        elif token in SCOPE_BREAKERS or token in {".", ";"}:
+            negated = False                       
+    return negated
 
 def find_entities(text):
     entities = []
