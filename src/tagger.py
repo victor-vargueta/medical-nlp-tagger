@@ -1,3 +1,4 @@
+from html import entities
 import re
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def disambiguate(abbrev, text, start, end):
 
 def is_negated(text, start):
     line_start = text.rfind("\n", 0, start) + 1   
-    before = text[line_start:start]               
+    before = text[line_start:start].lower()                
     tokens = re.findall(r"[a-z]+|[.;]", before)   
 
     negated = False
@@ -86,7 +87,13 @@ def find_entities(text):
             meaning = disambiguate(abbrev, text, m.start(), m.end())
             entities.append((m.start(), m.end(), abbrev, f"ABBREVIATION ({meaning})"))
             
-    return sorted(entities)
+    marked = []
+    for start, end, term, label in entities:
+        if is_negated(text, start):
+            label = f"{label} (negated)"
+        marked.append((start, end, term, label))
+    return sorted(marked)
+
 
 for file in sorted(Path("data").glob("note_*.txt")):
     text = file.read_text()
