@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 TERMS = {"lisinopril": "MEDICATION", 
          "metformin": "MEDICATION", 
@@ -36,5 +37,11 @@ def find_entities(text):
             entities.append((m.start(), m.end(), term, label))
     return sorted(entities)
 
-
-print(find_entities("Denies chest pain; no fever. BP 146/90."))
+for file in sorted(Path("data").glob("note_*.txt")):
+    text = file.read_text()
+    print(file.name, len(text))
+    entities = find_entities(text)
+    for start, end, term, label in entities:
+        print(" ", start, end, term, label)
+    
+    
