@@ -39,6 +39,22 @@ TERMS = {"lisinopril": "MEDICATION",
          "sob": "ABBREVIATION",
          }
 
+def disambiguate(abbrev, text, start, end):
+    line_start = text.rfind("\n", 0, start) + 1
+    line_end = text.find("\n", end)
+    if line_end == -1:
+        line_end = len(text)
+    words = set(re.findall(r"[a-z]+", text[line_start:line_end]))
+
+    best_meaning = "unknown"
+    best_score = 0
+    for meaning, clues in AMBIGUOUS[abbrev].items():
+        score = len(words & clues)
+        if score > best_score:
+            best_meaning = meaning
+            best_score = score
+    return best_meaning
+
 def find_entities(text):
     entities = []
     text = text.lower()
