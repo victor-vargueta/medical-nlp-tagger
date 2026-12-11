@@ -1,6 +1,17 @@
 import re
 from pathlib import Path
 
+AMBIGUOUS = {
+    "ms": {
+        "multiple sclerosis": {"multiple", "sclerosis", "longstanding", "stable"},
+        "mental status": {"alert", "oriented"},
+    },
+    "pe": {
+        "physical exam": {"gait", "steady", "tremor"},
+        "pulmonary embolism": {"pulmonary", "embolism", "diagnosis", "evaluation"},
+    },
+}
+
 TERMS = {"lisinopril": "MEDICATION", 
          "metformin": "MEDICATION", 
          "hypertension": "CONDITION", 
@@ -28,6 +39,22 @@ TERMS = {"lisinopril": "MEDICATION",
          "sob": "ABBREVIATION",
          }
 
+def disambiguate(abbrev, text, start, end):
+    line_start = text.rfind("\n", 0, start) + 1
+    line_end = text.find("\n", end)
+    if line_end == -1:
+        line_end = len(text)
+    words = set(re.findall(r"[a-z]+", text[line_start:line_end]))
+
+    best_meaning = "unknown"
+    best_score = 0
+    for meaning, clues in AMBIGUOUS[abbrev].items():
+        score = len(words & clues)
+        if score > best_score:
+            best_meaning = meaning
+            best_score = score
+    return best_meaning
+
 def find_entities(text):
     entities = []
     text = text.lower()
@@ -35,6 +62,13 @@ def find_entities(text):
         pattern = r"\b" + re.escape(term) + r"\b"
         for m in re.finditer(pattern, text):
             entities.append((m.start(), m.end(), term, label))
+    
+    for abbrev in AMBIGUOUS:
+        pattern = r"\b" + re.escape(abbrev) + r"\b"
+        for m in re.finditer(pattern, text):
+            meaning = disambiguate(abbrev, text, m.start(), m.end())
+            entities.append((m.start(), m.end(), abbrev, f"ABBREVIATION ({meaning})"))
+            
     return sorted(entities)
 
 for file in sorted(Path("data").glob("note_*.txt")):
