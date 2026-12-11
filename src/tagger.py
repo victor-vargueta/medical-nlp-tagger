@@ -62,6 +62,13 @@ def find_entities(text):
         pattern = r"\b" + re.escape(term) + r"\b"
         for m in re.finditer(pattern, text):
             entities.append((m.start(), m.end(), term, label))
+    
+    for abbrev in AMBIGUOUS:
+        pattern = r"\b" + re.escape(abbrev) + r"\b"
+        for m in re.finditer(pattern, text):
+            meaning = disambiguate(abbrev, text, m.start(), m.end())
+            entities.append((m.start(), m.end(), abbrev, f"ABBREVIATION ({meaning})"))
+            
     return sorted(entities)
 
 for file in sorted(Path("data").glob("note_*.txt")):
