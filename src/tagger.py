@@ -94,12 +94,13 @@ def find_entities(text):
         marked.append((start, end, term, label))
     return sorted(marked)
 
-
-for file in sorted(Path("data").glob("note_*.txt")):
-    text = file.read_text()
-    print(file.name)
-    entities = find_entities(text)
-    for start, end, term, label in entities:
-        print(" ", start, end, term, label)
+if __name__ == "__main__":
+    
+    for file in sorted(Path("data").glob("note_*.txt")):
+        text = file.read_text()
+        print(file.name)
+        entities = find_entities(text)
+        for start, end, term, label in entities:
+            print(" ", start, end, term, label)
     
     
